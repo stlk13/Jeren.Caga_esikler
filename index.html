@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JerenCagaEsikler | Çaga Eşikleri Dükany</title>
+    <style>
+        :root {
+            --bg: #fdfbf7;
+            --surface: #ffffff;
+            --surface-soft: #f6f1e9;
+            --primary: #d96b43;
+            --primary-dark: #b8532f;
+            --secondary: #3d6b5e;
+            --text: #1f2421;
+            --muted: #646a66;
+            --border: #e8e0d4;
+            --shadow: 0 12px 32px rgba(31, 36, 33, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Üst Navigasyon */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(253, 251, 247, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 74px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+        }
+
+        .brand-text strong {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: var(--text);
+        }
+
+        .brand-text span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Dil Seçici (Dünya İkonu + Hover & Click Dropdown) */
+        .lang-dropdown {
+            position: relative;
+        }
+
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .lang-btn:hover,
+        .lang-dropdown.open .lang-btn {
+            border-color: var(--primary);
+            box-shadow: 0 4px 14px rgba(217, 107, 67, 0.14);
+        }
+
+        .globe-icon {
+            width: 18px;
+            height: 18px;
+            stroke: var(--primary);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .lang-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            min-width: 165px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 6px;
+            box-shadow: 0 16px 36px rgba(31, 36, 33, 0.12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: all 0.2s ease;
+        }
+
+        .lang-dropdown:hover .lang-menu,
+        .lang-dropdown.open .lang-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.15s;
+        }
+
+        .lang-option:hover {
+            background: var(--surface-soft);
+        }
+
+        .lang-option.active {
+            background: rgba(217, 107, 67, 0.12);
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .lang-option .check {
+            opacity: 0;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .lang-option.active .check {
+            opacity: 1;
+        }
+
+        .nav-call {
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 10px 18px;
+            border-radius: 999px;
+            transition: background 0.2s;
+        }
+
+        .nav-call:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            padding: 46px 0 36px;
+        }
+
+        .hero-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 42px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(61, 107, 94, 0.1);
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.85rem, 4vw, 2.65rem);
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1.02rem;
+            margin-bottom: 26px;
+            max-width: 540px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-main:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--surface-soft);
+            color: var(--text);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 14px 22px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+        }
+
+        .store-card {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px;
+        }
+
+        .store-card-title {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--primary-dark);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .store-detail {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .store-detail:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .store-detail small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.78rem;
+            margin-bottom: 2px;
+        }
+
+        .store-detail strong {
+            font-size: 0.96rem;
+            color: var(--text);
+        }
+
+        /* Bölüm Başlıkları */
+        .section {
+            padding: 26px 0;
+        }
+
+        .section-head {
+            margin-bottom: 22px;
+        }
+
+        .section-head h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 4px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        /* Kategori Kartları */
+        .cards-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .cat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px 18px;
+            box-shadow: 0 6px 20px rgba(31, 36, 33, 0.03);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .cat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--surface-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            margin-bottom: 14px;
+        }
+
+        .cat-card h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .cat-card p {
+            font-size: 0.87rem;
+            color: var(--muted);
+        }
+
+        /* Neden Biz Şeridi */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .hl-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .hl-box h3 {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        .hl-box p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* İletişim ve Adres Alanı */
+        .contact-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 34px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .location-box {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .location-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .location-box p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+
+        .tiktok-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--text);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .tiktok-link:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .tiktok-svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+
+        .phone-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .phone-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 16px 18px;
+            border-radius: 16px;
+        }
+
+        .phone-main {
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .phone-main span {
+            display: block;
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .phone-main strong {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .phone-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-sm {
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            transition: 0.15s;
+        }
+
+        .btn-sm.call {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .btn-sm:hover {
+            border-color: var(--primary);
+        }
+
+        footer {
+            margin-top: 42px;
+            padding: 24px 0 36px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .footer-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-tiktok {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer-tiktok:hover {
+            color: var(--primary-dark);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(70px);
+            background: var(--text);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: 0.25s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 860px) {
+            .hero-box {
+                grid-template-columns: 1fr;
+                padding: 26px 20px;
+            }
+            .cards-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+            .contact-wrap {
+                grid-template-columns: 1fr;
+                padding: 24px 18px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .cards-4 {
+                grid-template-columns: 1fr;
+            }
+            .nav-call {
+                display: none;
+            }
+            .phone-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .phone-btns {
+                width: 100%;
+            }
+            .btn-sm {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <img src="logo.png" alt="JerenCagaEsikler" class="brand-logo" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <strong>JerenCagaEsikler</strong>
+                    <span data-i18n="brandSub">Çaga eşikleri dükany</span>
+                </div>
+            </a>
+
+            <div class="nav-right">
+                <div class="lang-dropdown" id="langDropdown">
+                    <button type="button" class="lang-btn" id="langToggle" aria-label="Dil saýla">
+                        <svg class="globe-icon" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span id="currentLangLabel">TK</span>
+                    </button>
+
+                    <div class="lang-menu" role="menu">
+                        <button type="button" class="lang-option active" data-lang="tk">
+                            <span>Türkmençe</span>
+                            <span class="check">✓</span>
+                        </button>
+                        <button type="button" class="lang-option" data-lang="ru">
+                            <span>Русский</span>
+                            <span class="check">✓</span>
+                        </button>
+                        <button type="button" class="lang-option" data-lang="en">
+                            <span>English</span>
+                            <span class="check">✓</span>
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#habarlasmak" class="nav-call" data-i18n="navCall">Habarlaşmak</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-box">
+                <div>
+                    <span class="pill" data-i18n="heroBadge">Amatly bahalar • Täze kolleksiýa</span>
+                    <h1 data-i18n="heroTitle">Çagalaryňyz üçin owadan, rahat we elýeterli eşikler</h1>
+                    <p data-i18n="heroDesc">
+                        Gündelik we baýramçylyk çaga eşikleriniň giň görnüşi. Ýokary hil we her bir maşgala laýyk amatly nyrhlar bilen hyzmat edýäris.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#habarlasmak" class="btn-main" data-i18n="heroBtnPrimary">Salgy we Telefonlar</a>
+                        <a href="#gornusler" class="btn-outline" data-i18n="heroBtnSecondary">Eşik görnüşleri</a>
+                    </div>
+                </div>
+
+                <aside class="store-card">
+                    <div class="store-card-title" data-i18n="infoTitle">Dükan maglumaty</div>
+                    <div class="store-detail">
+                        <small data-i18n="infoLocLabel">Ýerleşýän ýeri</small>
+                        <strong data-i18n="infoLocVal">Sumbar bazaryň öňündäki 3 gatly bina</strong>
+                    </div>
+                    <div class="store-detail">
+                        <small data-i18n="infoPriceLabel">Bahalar</small>
+                        <strong data-i18n="infoPriceVal">Amatly we arzan nyrhlar</strong>
+                    </div>
+                    <div class="store-detail">
+                        <small data-i18n="infoPhoneLabel">Telefon belgiler</small>
+                        <strong>+993 61 45-86-69 / 64 78-16-78</strong>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="gornusler" class="section">
+            <div class="section-head">
+                <h2 data-i18n="catSectionTitle">Näme tapyp bilersiňiz?</h2>
+                <p data-i18n="catSectionSub">Ähli ýaşdaky çagalar üçin möwsümleýin we gündelik egin-eşikler</p>
+            </div>
+
+            <div class="cards-4">
+                <article class="cat-card">
+                    <div class="cat-icon">👶</div>
+                    <h3 data-i18n="cat1Title">Bäbek eşikleri</h3>
+                    <p data-i18n="cat1Desc">Ýumşak pagta matalardan tikilen, derä zyýansyz we rahat toplumlar.</p>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-icon">👧</div>
+                    <h3 data-i18n="cat2Title">Gyzjagazlar üçin</h3>
+                    <p data-i18n="cat2Desc">Owadan köýnekler, gündelik geýimler we möwsüme laýyk täze modeller.</p>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-icon">👦</div>
+                    <h3 data-i18n="cat3Title">Oglanjyklar üçin</h3>
+                    <p data-i18n="cat3Desc">Çydamly sport eşikleri, köýnekçeler, jalbarlar we mekdep üçin görnüşler.</p>
+                </article>
+
+                <article class="cat-card">
+                    <div class="cat-icon">🧥</div>
+                    <h3 data-i18n="cat4Title">Möwsümleýin eşikler</h3>
+                    <p data-i18n="cat4Desc">Tomuslyk ýeňil geýimlerden başlap, salkyn howa üçin ýyly kurtkalar.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="highlights">
+                <div class="hl-box">
+                    <h3 data-i18n="hl1Title">Elýeterli bahalar</h3>
+                    <p data-i18n="hl1Desc">Artykmaç goşmaça nyrhsyz, her bir müşderiniň býujetine laýyk arzan bahalar.</p>
+                </div>
+                <div class="hl-box">
+                    <h3 data-i18n="hl2Title">Täze harytlar</h3>
+                    <p data-i18n="hl2Desc">Dükanymyza yzygiderli täze ölçegler we täze biçüwli çaga eşikleri gelip durýar.</p>
+                </div>
+                <div class="hl-box">
+                    <h3 data-i18n="hl3Title">Aňsat salgy</h3>
+                    <p data-i18n="hl3Desc">Sumbar bazaryň göni öňündäki 3 gatly binada ýerleşýäris — tapmak örän aňsat.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="habarlasmak" class="section">
+            <div class="contact-wrap">
+                <div class="location-box">
+                    <span class="location-badge" data-i18n="locBadge">Biziň salgymyz</span>
+                    <h3 data-i18n="locHeading">Sumbar bazaryň öňündäki 3 gatly bina</h3>
+                    <p data-i18n="locNote">
+                        Ölçegler, täze gelen harytlar ýa-da bahalar barada soramak üçin aşakdaky belgiler arkaly göni jaň edip bilersiňiz ýa-da TikTok sahypamyza girip bilersiňiz.
+                    </p>
+                    <a href="https://www.tiktok.com/@jeren.caga.eshikl" target="_blank" rel="noopener noreferrer" class="tiktok-link">
+                        <svg class="tiktok-svg" viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                        <span>TikTok: @jeren.caga.eshikl</span>
+                    </a>
+                </div>
+
+                <div class="phone-cards">
+                    <div class="phone-row">
+                        <a href="tel:+99361458669" class="phone-main">
+                            <span data-i18n="phone1Label">1-nji telefon belgi</span>
+                            <strong>+993 61 45-86-69</strong>
+                        </a>
+                        <div class="phone-btns">
+                            <a href="tel:+99361458669" class="btn-sm call" data-i18n="btnCall">Jaň et</a>
+                            <button type="button" class="btn-sm" onclick="copyText('+99361458669')" data-i18n="btnCopy">Göçür</button>
+                        </div>
+                    </div>
+
+                    <div class="phone-row">
+                        <a href="tel:+99364781678" class="phone-main">
+                            <span data-i18n="phone2Label">2-nji telefon belgi</span>
+                            <strong>+993 64 78-16-78</strong>
+                        </a>
+                        <div class="phone-btns">
+                            <a href="tel:+99364781678" class="btn-sm call" data-i18n="btnCall">Jaň et</a>
+                            <button type="button" class="btn-sm" onclick="copyText('+99364781678')" data-i18n="btnCopy">Göçür</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 JerenCagaEsikler</span>
+            <div class="footer-right">
+                <span data-i18n="footerLoc">Sumbar bazaryň öňündäki 3 gatly bina</span>
+                <a href="https://www.tiktok.com/@jeren.caga.eshikl" target="_blank" rel="noopener noreferrer" class="footer-tiktok">
+                    <svg class="tiktok-svg" viewBox="0 0 24 24">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                    <span>@jeren.caga.eshikl</span>
+                </a>
+            </div>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast">Göçürildi</div>
+
+    <script>
+        const translations = {
+            tk: {
+                code: "TK",
+                brandSub: "Çaga eşikleri dükany",
+                navCall: "Habarlaşmak",
+                heroBadge: "Amatly bahalar • Täze kolleksiýa",
+                heroTitle: "Çagalaryňyz üçin owadan, rahat we elýeterli eşikler",
+                heroDesc: "Gündelik we baýramçylyk çaga eşikleriniň giň görnüşi. Ýokary hil we her bir maşgala laýyk amatly nyrhlar bilen hyzmat edýäris.",
+                heroBtnPrimary: "Salgy we Telefonlar",
+                heroBtnSecondary: "Eşik görnüşleri",
+                infoTitle: "Dükan maglumaty",
+                infoLocLabel: "Ýerleşýän ýeri",
+                infoLocVal: "Sumbar bazaryň öňündäki 3 gatly bina",
+                infoPriceLabel: "Bahalar",
+                infoPriceVal: "Amatly we arzan nyrhlar",
+                infoPhoneLabel: "Telefon belgiler",
+                catSectionTitle: "Näme tapyp bilersiňiz?",
+                catSectionSub: "Ähli ýaşdaky çagalar üçin möwsümleýin we gündelik egin-eşikler",
+                cat1Title: "Bäbek eşikleri",
+                cat1Desc: "Ýumşak pagta matalardan tikilen, derä zyýansyz we rahat toplumlar.",
+                cat2Title: "Gyzjagazlar üçin",
+                cat2Desc: "Owadan köýnekler, gündelik geýimler we möwsüme laýyk täze modeller.",
+                cat3Title: "Oglanjyklar üçin",
+                cat3Desc: "Çydamly sport eşikleri, köýnekçeler, jalbarlar we mekdep üçin görnüşler.",
+                cat4Title: "Möwsümleýin eşikler",
+                cat4Desc: "Tomuslyk ýeňil geýimlerden başlap, salkyn howa üçin ýyly kurtkalar.",
+                hl1Title: "Elýeterli bahalar",
+                hl1Desc: "Artykmaç goşmaça nyrhsyz, her bir müşderiniň býujetine laýyk arzan bahalar.",
+                hl2Title: "Täze harytlar",
+                hl2Desc: "Dükanymyza yzygiderli täze ölçegler we täze biçüwli çaga eşikleri gelip durýar.",
+                hl3Title: "Aňsat salgy",
+                hl3Desc: "Sumbar bazaryň göni öňündäki 3 gatly binada ýerleşýäris — tapmak örän aňsat.",
+                locBadge: "Biziň salgymyz",
+                locHeading: "Sumbar bazaryň öňündäki 3 gatly bina",
+                locNote: "Ölçegler, täze gelen harytlar ýa-da bahalar barada soramak üçin aşakdaky belgiler arkaly göni jaň edip bilersiňiz ýa-da TikTok sahypamyza girip bilersiňiz.",
+                phone1Label: "1-nji telefon belgi",
+                phone2Label: "2-nji telefon belgi",
+                btnCall: "Jaň et",
+                btnCopy: "Göçür",
+                footerLoc: "Sumbar bazaryň öňündäki 3 gatly bina",
+                copiedMsg: "Belgi göçürildi"
+            },
+            ru: {
+                code: "RU",
+                brandSub: "Магазин детской одежды",
+                navCall: "Контакты",
+                heroBadge: "Доступные цены • Новая коллекция",
+                heroTitle: "Красивая, удобная и недорогая одежда для ваших детей",
+                heroDesc: "Большой выбор повседневной и праздничной детской одежды. Приятное качество и доступные цены для каждой семьи.",
+                heroBtnPrimary: "Адрес и телефоны",
+                heroBtnSecondary: "Ассортимент",
+                infoTitle: "О магазине",
+                infoLocLabel: "Наш адрес",
+                infoLocVal: "3-этажное здание напротив рынка Сумбар",
+                infoPriceLabel: "Цены",
+                infoPriceVal: "Низкие и доступные цены",
+                infoPhoneLabel: "Телефоны",
+                catSectionTitle: "Что у нас можно найти?",
+                catSectionSub: "Повседневная и сезонная одежда для детей всех возрастов",
+                cat1Title: "Для малышей",
+                cat1Desc: "Мягкие комплекты из натурального хлопка, нежные и комфортные для кожи.",
+                cat2Title: "Для девочек",
+                cat2Desc: "Нарядные платья, удобные костюмы и стильные модели на каждый день.",
+                cat3Title: "Для мальчиков",
+                cat3Desc: "Практичные спортивные костюмы, футболки, брюки и одежда для школы.",
+                cat4Title: "Сезонная одежда",
+                cat4Desc: "От лёгких летних вещей до тёплых курток на прохладную погоду.",
+                hl1Title: "Выгодные цены",
+                hl1Desc: "Честные и недорогие цены без лишних наценок для семейного бюджета.",
+                hl2Title: "Частое обновление",
+                hl2Desc: "Регулярно получаем новые размеры и свежие модели детской одежды.",
+                hl3Title: "Удобное расположение",
+                hl3Desc: "Находимся в 3-этажном здании прямо напротив рынка Сумбар — нас легко найти.",
+                locBadge: "Наш адрес",
+                locHeading: "3-этажное здание напротив рынка Сумбар",
+                locNote: "По вопросам размеров, наличия и цен звоните по указанным номерам или загляните на нашу страницу в TikTok.",
+                phone1Label: "Телефон 1",
+                phone2Label: "Телефон 2",
+                btnCall: "Позвонить",
+                btnCopy: "Копировать",
+                footerLoc: "3-этажное здание напротив рынка Сумбар",
+                copiedMsg: "Номер скопирован"
+            },
+            en: {
+                code: "EN",
+                brandSub: "Kids Clothing Store",
+                navCall: "Contact",
+                heroBadge: "Affordable Prices • New Arrivals",
+                heroTitle: "Stylish, comfortable & affordable clothing for your kids",
+                heroDesc: "A wide selection of everyday and festive children's wear. Great quality and budget-friendly prices for every family.",
+                heroBtnPrimary: "Location & Phones",
+                heroBtnSecondary: "Categories",
+                infoTitle: "Store Info",
+                infoLocLabel: "Location",
+                infoLocVal: "3-story building in front of Sumbar Bazaar",
+                infoPriceLabel: "Pricing",
+                infoPriceVal: "Budget-friendly & low prices",
+                infoPhoneLabel: "Phone Numbers",
+                catSectionTitle: "What We Offer",
+                catSectionSub: "Seasonal and everyday outfits for children of all ages",
+                cat1Title: "Baby Wear",
+                cat1Desc: "Soft cotton sets designed to be gentle and comfortable on sensitive skin.",
+                cat2Title: "For Girls",
+                cat2Desc: "Lovely dresses, casual outfits, and fresh seasonal styles.",
+                cat3Title: "For Boys",
+                cat3Desc: "Durable tracksuits, shirts, trousers, and practical school wear.",
+                cat4Title: "Seasonal Collection",
+                cat4Desc: "From light summer outfits to warm jackets for cooler days.",
+                hl1Title: "Affordable Prices",
+                hl1Desc: "Fair, low prices tailored to fit every family's budget.",
+                hl2Title: "Fresh Stock",
+                hl2Desc: "New sizes and updated children's clothing styles arrive regularly.",
+                hl3Title: "Easy to Find",
+                hl3Desc: "Located in the 3-story building right in front of Sumbar Bazaar.",
+                locBadge: "Our Location",
+                locHeading: "3-story building in front of Sumbar Bazaar",
+                locNote: "Call us directly using the numbers below or visit our TikTok page to ask about sizes, arrivals, or prices.",
+                phone1Label: "Phone Number 1",
+                phone2Label: "Phone Number 2",
+                btnCall: "Call",
+                btnCopy: "Copy",
+                footerLoc: "3-story building in front of Sumbar Bazaar",
+                copiedMsg: "Number copied"
+            }
+        };
+
+        let currentLang = "tk";
+        const dropdown = document.getElementById("langDropdown");
+        const langToggle = document.getElementById("langToggle");
+        const langOptions = document.querySelectorAll(".lang-option");
+        const currentLangLabel = document.getElementById("currentLangLabel");
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            currentLangLabel.textContent = translations[lang].code;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            langOptions.forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+            });
+
+            dropdown.classList.remove("open");
+        }
+
+        langToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle("open");
+        });
+
+        langOptions.forEach(btn => {
+            btn.addEventListener("click", () => {
+                setLanguage(btn.getAttribute("data-lang"));
+            });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove("open");
+            }
+        });
+
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            toast.textContent = text;
+            toast.classList.add("show");
+            clearTimeout(window.__toastId);
+            window.__toastId = setTimeout(() => toast.classList.remove("show"), 2000);
+        }
+
+        async function copyText(num) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(num);
+                } else {
+                    const tmp = document.createElement("input");
+                    tmp.value = num;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(tmp);
+                }
+                showToast(translations[currentLang].copiedMsg + ": " + num);
+            } catch {
+                showToast(num);
+            }
+        }
+    </script>
+</body>
+</html>
